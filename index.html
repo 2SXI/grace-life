@@ -43,7 +43,7 @@ nav{display:flex;align-items:center;justify-content:space-between;height:72px}
 #menu{display:none;background:none;border:1.5px solid #ffffff40;color:inherit;border-radius:10px;padding:.45rem .8rem;font:inherit}
 /* hero */
 .hero{min-height:100svh;display:grid;align-items:end;padding:0;position:relative;overflow:hidden;isolation:isolate}
-.hero>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:68% 30%;z-index:-2;filter:brightness(.7);animation:settle 2.4s cubic-bezier(.2,.7,.2,1) both}
+.hero>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:68% 30%;z-index:-2;animation:settle 2.4s cubic-bezier(.2,.7,.2,1) both}
 .hero::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,#070d1cf0 8%,#070d1c99 45%,#070d1c1a 80%),linear-gradient(0deg,#070d1c 0,#070d1c00 40%)}
 .hero .wrap{padding:9rem 0 5rem}
 .hero h1{font-size:clamp(2.8rem,8.2vw,6.6rem);max-width:11ch;animation:rise 1.2s .25s cubic-bezier(.2,.7,.2,1) both}
@@ -52,24 +52,12 @@ nav{display:flex;align-items:center;justify-content:space-between;height:72px}
 .kick{font-size:.95rem;color:var(--gold2);margin-bottom:1.1rem;animation:rise 1s .1s both}
 @keyframes rise{from{opacity:0;transform:translateY(26px)}}
 @keyframes settle{from{transform:scale(1.08);opacity:.4}}
-/* hero couple */
-.hero .wrap{display:grid;grid-template-columns:1.15fr .85fr;gap:3rem;align-items:end}
-.arch{margin:0;justify-self:end;width:min(380px,100%);animation:rise 1.4s .6s both}
-.arch img{position:static;z-index:auto;animation:none;width:100%;aspect-ratio:3/4.1;object-fit:cover;object-position:50% 22%;border-radius:999px 999px 18px 18px;border:1.5px solid var(--gold);padding:8px;background:#070d1c80;height:auto}
-.arch figcaption{text-align:center;color:var(--gold2);margin-top:.8rem;font-family:Marcellus,serif;font-size:1.05rem}
 /* about */
 .split{display:grid;gap:clamp(2rem,6vw,5rem);grid-template-columns:1fr 1.15fr;align-items:center}
 .portrait{position:relative}
 .portrait img{border-radius:var(--r);aspect-ratio:4/5;object-fit:cover;width:100%}
 .portrait::before{content:"";position:absolute;inset:1.2rem -1.2rem -1.2rem 1.2rem;border:1.5px solid var(--gold);border-radius:var(--r);z-index:-1}
 .note{margin-top:1.4rem;padding:1rem 1.2rem;border-left:3px solid var(--gold);background:#ffffff0a;color:var(--mist);font-size:.95rem}
-/* family */
-.fam{background:linear-gradient(180deg,var(--ink),var(--navy))}
-.pair{display:grid;gap:1.2rem;grid-template-columns:1.2fr 1fr 1fr;margin-top:2.5rem;align-items:start}
-.pair img{width:100%;border-radius:var(--r);aspect-ratio:2/3;object-fit:cover;object-position:50% 25%}
-.pair img:first-child{aspect-ratio:3/4}
-.pair figure:nth-child(2){margin-top:3rem}
-figcaption{font-size:.9rem;color:var(--mist);margin-top:.6rem}
 /* mandate */
 .mandate{background:var(--navy)}
 .cols{display:grid;gap:2.5rem;grid-template-columns:repeat(2,1fr);margin:2.5rem 0 3.5rem}
@@ -125,8 +113,6 @@ footer a{text-decoration:none}
 footer a:hover{color:var(--gold2)}
 .copy{margin-top:3rem;padding-top:1.5rem;border-top:1px solid #ffffff1a;font-size:.85rem}
 @media(max-width:860px){
-.hero .wrap{grid-template-columns:1fr;gap:2.5rem;padding-top:7rem}.arch{justify-self:center;width:min(300px,80%)}
-.pair{grid-template-columns:1fr 1fr}.pair figure:first-child{grid-column:1/-1}.pair figure:nth-child(2){margin-top:0}
 #menu{display:block}
 .links{position:absolute;inset:72px 0 auto;flex-direction:column;align-items:stretch;gap:0;background:#070d1cf7;padding:.5rem 1.25rem 1.2rem;display:none}
 .links.open{display:flex}
@@ -159,7 +145,6 @@ footer a:hover{color:var(--gold2)}
 <p class="lead">Raising a generation that knows God, walks in His purpose and advances His Kingdom.</p>
 <div class="cta"><a class="btn solid" href="#about">Discover the Ministry</a><a class="btn ghost" href="#events">Upcoming Events</a></div>
 </div>
-<figure class="arch"><img src="assets/c3.jpg" alt="Apostle Blessing Chigodora and his wife" fetchpriority="high"><figcaption>Apostle Chigodora and his wife</figcaption></figure>
 </div>
 </section>
 
@@ -171,16 +156,6 @@ footer a:hover{color:var(--gold2)}
 <p style="margin-top:1rem;color:var(--mist)">Apostle Blessing Chigodora is a Christian minister and apostolic leader committed to advancing the Kingdom of God through the preaching of the Gospel, prayer, spiritual empowerment and the transformation of lives.</p>
 <p class="note">Full biography, testimony and ministry history to be supplied and approved by Apostle Chigodora.</p>
 </div></div></section>
-
-<section class="fam" id="family"><div class="wrap">
-<h2>Ministry and family</h2>
-<p class="lead">Apostle Chigodora serves alongside his wife, who stands with him in the work of the ministry.</p>
-<div class="pair">
-<figure><img src="assets/c1.jpg" alt="Apostle Chigodora and his wife smiling together" loading="lazy"></figure>
-<figure><img src="assets/c2.jpg" alt="Apostle Chigodora and his wife at Liberation Night" loading="lazy"></figure>
-<figure><img src="assets/c3.jpg" alt="Apostle Chigodora and his wife posing together" loading="lazy"><figcaption>Liberation Night 2026</figcaption></figure>
-</div>
-</div></section>
 
 <section class="mandate" id="ministry"><div class="wrap">
 <h2>The work of the ministry</h2>
@@ -248,6 +223,8 @@ footer a:hover{color:var(--gold2)}
 <img src="assets/g3.jpg" alt="Apostle Chigodora preaching" loading="lazy">
 <img src="assets/g6.jpg" alt="Apostle Chigodora ministering at the pulpit" loading="lazy">
 <img src="assets/g4.jpg" alt="Apostle Chigodora at a prayer gathering at night" loading="lazy">
+<img src="assets/c2.jpg" alt="Apostle Chigodora and his wife" loading="lazy">
+<img src="assets/c1.jpg" alt="Apostle Chigodora and his wife smiling together" loading="lazy">
 </div></div></section>
 
 <section class="church" id="church"><div class="wrap split">
