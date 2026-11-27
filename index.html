@@ -104,6 +104,62 @@ textarea{min-height:120px;resize:vertical}
 /* partner */
 .ways{display:flex;flex-wrap:wrap;gap:.7rem;margin:1.6rem 0 2.2rem;padding:0;list-style:none}
 .ways li{padding:.5rem 1.1rem;border:1px solid #ffffff2e;border-radius:99px;color:var(--mist);font-size:.95rem}
+
+/* hero slideshow */
+.hs{position:absolute;inset:0;z-index:-2;opacity:0;transition:opacity 1.6s ease-in-out}
+.hs.on{opacity:1;z-index:-1}
+.hs img,.hs video{width:100%;height:100%;object-fit:cover}
+.hs img{object-position:var(--p,68% 30%);transform:scale(1.08);transition:transform 0s 1.7s}
+.hs.on img{transform:scale(1);transition:transform 9s linear}
+.hs video{object-position:60% 40%}
+.hero>img{display:none}
+.ctl{position:absolute;right:max(1.25rem,calc((100% - 1180px)/2));bottom:2rem;display:flex;gap:.6rem;align-items:center;z-index:2}
+.dots{display:flex;gap:.5rem}
+.dots button{position:relative;overflow:hidden;width:2.4rem;height:.4rem;border:0;border-radius:9px;background:#ffffff4d;cursor:pointer;padding:0}
+.dots button::after{content:"";position:absolute;inset:0;background:var(--gold2);transform:scaleX(0);transform-origin:left}
+.dots button[aria-current=true]::after{animation:fill var(--dur,6s) linear forwards}
+.dots.paused button[aria-current=true]::after{animation-play-state:paused}
+@keyframes fill{to{transform:scaleX(1)}}
+#pp{width:2rem;height:2rem;border-radius:50%;border:1.5px solid #ffffff66;background:#070d1c66;color:var(--ivory);cursor:pointer;display:grid;place-items:center;padding:0;font-size:.7rem;backdrop-filter:blur(4px)}
+.presence{background:var(--navy);border-block:1px solid #ffffff14;padding:1.1rem 0}
+.presence p{max-width:none;text-align:center;font-family:Marcellus,Georgia,serif;font-size:clamp(1.2rem,2.6vw,1.6rem);color:var(--gold2);letter-spacing:.02em}
+/* welcome video */
+.vid{border-radius:var(--r);overflow:hidden;background:#000;border:1px solid #ffffff1f;aspect-ratio:16/9;position:relative}
+.vid video{width:100%;height:100%;object-fit:cover}
+.vid .soon{position:absolute;inset:0;display:grid;place-content:center;text-align:center;padding:1.5rem;color:var(--mist);background:var(--navy)}
+.vid .soon b{font-family:Marcellus,serif;font-weight:400;font-size:1.4rem;color:var(--gold2)}
+.motto{margin-top:1.6rem;padding:1.3rem 1.5rem;border-left:3px solid var(--gold);background:#ffffff0a}
+.motto b{font-family:Marcellus,serif;font-weight:400;font-size:1.6rem;color:var(--gold2);display:block;margin-bottom:.5rem}
+.chips{display:flex;flex-wrap:wrap;gap:.5rem;margin-top:.7rem;padding:0;list-style:none}
+.chips li{padding:.3rem .9rem;border:1px solid var(--gold);border-radius:99px;font-size:.95rem;color:var(--ivory)}
+/* flagship */
+.flag{display:grid;grid-template-columns:1.2fr 1fr;gap:2rem;padding:clamp(1.6rem,4vw,3rem);border-radius:var(--r);border:1px solid var(--gold);background:linear-gradient(135deg,var(--navy2),var(--navy));margin-bottom:3rem;align-items:center}
+.flag .big{font-family:Marcellus,serif;font-size:clamp(2.4rem,6vw,4.6rem);line-height:1;color:var(--gold2)}
+.flag h3{font-size:clamp(1.6rem,3vw,2.2rem);margin:.4rem 0 .8rem}
+.progs{list-style:none;padding:0;display:grid;gap:.1rem}
+.progs li{padding:.75rem 0;border-bottom:1px solid #ffffff1f;font-family:Marcellus,serif;font-size:1.15rem}
+.progs small{display:block;font-family:Figtree,sans-serif;color:var(--mist);font-size:.88rem}
+/* locations */
+.locs{display:grid;gap:1.2rem;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));margin-top:2rem}
+.loc{padding:1.5rem;border:1px solid #ffffff22;border-radius:var(--r);background:var(--navy)}
+.loc h3{color:var(--gold2);margin-bottom:.4rem}
+.loc p{color:var(--mist);font-size:.95rem}
+.loc .tm{margin-top:.8rem;color:var(--ivory);font-size:.92rem}
+/* giving */
+.give{display:grid;gap:1rem;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));margin:2rem 0}
+.give div{padding:1.3rem;border:1px solid #ffffff22;border-radius:var(--r)}
+.give b{display:block;font-family:Marcellus,serif;font-weight:400;font-size:1.15rem;color:var(--gold2)}
+.give span{color:var(--mist);font-size:.93rem}
+.pform{max-width:760px;margin-top:2.5rem}
+.row2{display:grid;gap:1rem;grid-template-columns:1fr 1fr}
+.acts{display:flex;flex-wrap:wrap;gap:.9rem;margin-top:2rem}
+.news{display:flex;gap:.7rem;flex-wrap:wrap;margin-top:2.5rem;max-width:560px}
+.news input{flex:1 1 220px;width:auto}
+/* dialogs */
+dialog{margin:auto;width:min(560px,100% - 2rem);max-height:92svh;overflow:auto;border:1px solid var(--gold);border-radius:var(--r);background:var(--navy);color:var(--ivory);padding:0}
+dialog::backdrop{background:#070d1cd9;backdrop-filter:blur(4px)}
+dialog form{border:0;border-radius:0;margin:0}
+dialog .x{justify-self:end;background:none;border:1.5px solid #ffffff40;color:inherit;border-radius:99px;padding:.3rem .9rem;font:inherit;cursor:pointer}
 /* footer */
 footer{background:#040813;padding:4rem 0 2rem;color:var(--mist);font-size:.95rem}
 .fg{display:grid;gap:2.5rem;grid-template-columns:1.4fr 1fr 1fr}
@@ -118,11 +174,12 @@ footer a:hover{color:var(--gold2)}
 .links.open{display:flex}
 .links a{display:block;padding:.85rem 0;border-bottom:1px solid #ffffff14}
 .links .btn{text-align:center;margin-top:.8rem}
-.split,.forms,.cols,.fg{grid-template-columns:1fr}
+.split,.forms,.cols,.fg,.flag,.row2{grid-template-columns:1fr}
+.ctl{left:1.25rem;right:auto;bottom:1.4rem}
 .portrait{max-width:420px}
 .portrait::before{inset:.8rem -.8rem -.8rem .8rem}
-.hero img{object-position:62% 25%}
 }
+@media(max-width:860px){.hs img{object-position:var(--pm,62% 25%)}.hero::after{background:linear-gradient(0deg,#070d1cf5 25%,#070d1cb3 65%,#070d1c59 100%)}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;scroll-behavior:auto!important;transition:none!important}}
 </style>
 </head>
@@ -131,22 +188,35 @@ footer a:hover{color:var(--gold2)}
 <a class="brand" href="#hero">Apostle Blessing Chigodora</a>
 <button id="menu" aria-expanded="false" aria-controls="links">Menu</button>
 <ul class="links" id="links">
-<li><a href="#about">About</a></li><li><a href="#ministry">Ministry</a></li><li><a href="#events">Events</a></li><li><a href="#teachings">Teachings</a></li><li><a href="#prayer">Prayer</a></li><li><a href="#church">Church</a></li><li><a href="#contact">Contact</a></li>
-<li><a class="btn solid" href="#partner">Partner with us</a></li>
+<li><a href="#about">About</a></li><li><a href="#ministry">Ministry</a></li><li><a href="#events">Events</a></li><li><a href="#locations">Locations</a></li><li><a href="#resources">Resources</a></li><li><a href="#prayer">Prayer</a></li><li><a class="btn solid" href="#partner">Partner with us</a></li>
 </ul></nav></header>
 
 <main>
 <section class="hero" id="hero">
-<img src="assets/hero.jpg" alt="Apostle Blessing Chigodora ministering at the pulpit" fetchpriority="high">
+<div class="hs on"><img src="assets/hero.jpg" alt="Apostle Blessing Chigodora ministering at the pulpit" fetchpriority="high" style="--p:68% 30%;--pm:62% 25%"></div>
+<div class="hs" data-video><video muted playsinline preload="auto" poster="assets/hero-clip.jpg" aria-label="Highlights from Liberation Night"><source src="assets/hero-clip.mp4" type="video/mp4"></video></div>
+<div class="hs"><img src="assets/crowd2.jpg" alt="Apostle Chigodora leading a vast crowd in worship at Prayer in the Park" style="--p:58% 55%;--pm:60% 55%"></div>
+<div class="hs"><img src="assets/g1.jpg" alt="Apostle Chigodora ministering with a raised hand" style="--p:52% 30%;--pm:56% 30%"></div>
+<div class="hs"><img src="assets/crowd3.jpg" alt="Thousands with raised hands on the prayer mountain at night" style="--p:60% 82%;--pm:64% 82%"></div>
 <div class="wrap">
 <div>
 <p class="kick">Hebrew Nation Interdenominational &middot; GraceLife Network</p>
 <h1>Apostle Blessing Chigodora</h1>
 <p class="lead">Raising a generation that knows God, walks in His purpose and advances His Kingdom.</p>
-<div class="cta"><a class="btn solid" href="#about">Discover the Ministry</a><a class="btn ghost" href="#events">Upcoming Events</a></div>
+<div class="cta"><a class="btn solid" href="#about">Discover the Ministry</a><a class="btn ghost" href="#events">Upcoming Events</a><a class="btn ghost" href="#partner">Partner with us</a></div>
 </div>
 </div>
+<div class="ctl"><div class="dots" id="dots" role="group" aria-label="Choose slide"></div><button id="pp" type="button" aria-label="Pause slideshow">&#10074;&#10074;</button></div>
 </section>
+
+<div class="presence"><div class="wrap"><p>Bringing grace to life across continents</p></div></div>
+
+<!-- WELCOME VIDEO: hidden until the video is supplied. To bring it back, save the video as assets/welcome.mp4 and move the section below out of this comment.
+<section id="welcome"><div class="wrap split" style="grid-template-columns:1.2fr 1fr">
+<div class="vid"><video id="wv" controls playsinline preload="metadata" poster="assets/portrait.jpg"><source src="assets/welcome.mp4" type="video/mp4"></video><div class="soon" id="wsoon" hidden><div><b>A personal welcome from Apostle</b><p style="margin:.6rem auto 0">The welcome video is being prepared and will appear here.</p></div></div></div>
+<div><h2>A word from Apostle</h2><p class="lead">A short welcome to the ministry, its vision and mandate, and an invitation to connect.</p></div>
+</div></section>
+-->
 
 <section id="about"><div class="wrap split">
 <div class="portrait"><img src="assets/portrait.jpg" alt="Portrait of Apostle Blessing Chigodora" loading="lazy"></div>
@@ -154,7 +224,7 @@ footer a:hover{color:var(--gold2)}
 <h2>Welcome to the official website</h2>
 <p class="lead">This is the official online home of Apostle Blessing Chigodora. Here you can discover the ministry's vision, watch teachings, follow upcoming gatherings and connect with the ministry.</p>
 <p style="margin-top:1rem;color:var(--mist)">Apostle Blessing Chigodora is a Christian minister and apostolic leader committed to advancing the Kingdom of God through the preaching of the Gospel, prayer, spiritual empowerment and the transformation of lives.</p>
-<p class="note">Full biography, testimony and ministry history to be supplied and approved by Apostle Chigodora.</p>
+<div class="motto"><b>Bringing grace to life</b><span style="color:var(--mist)">The principles we live and minister by:</span><ul class="chips"><li>Prayer</li><li>Submission</li><li>Giving</li><li>Faith</li><li>Love</li></ul></div>
 </div></div></section>
 
 <section class="mandate" id="ministry"><div class="wrap">
@@ -173,55 +243,52 @@ footer a:hover{color:var(--gold2)}
 
 <section id="events"><div class="wrap">
 <div class="head"><div><h2>Upcoming events</h2><p class="lead">Encounter God. Grow in faith. Connect. Be transformed.</p></div></div>
+<div class="flag"><div><span class="date">Flagship event</span><h3>Liberation Night</h3><div class="big">7 May 2027</div><p style="margin:1rem 0 1.5rem;color:var(--mist)">A night of prayer, deliverance and breakthrough. Details and venue will be announced.</p><a class="btn solid" target="_blank" rel="noopener" href="https://wa.me/263783283599?text=Hello%2C%20I%20would%20like%20to%20register%20for%20Liberation%20Night%20on%207%20May%202027.">Register on WhatsApp</a></div>
+<div><h3 style="font-size:1.3rem;margin-bottom:.6rem">Flagship programmes and events</h3><ul class="progs"><li>Mutemwa Next Level Prayers</li><li>Domboshava Prayer Mountain</li><li>United Kingdom Prayer Conference</li><li>Johannesburg All Night Prayer</li><li>Cape Town All Night Prayer</li></ul></div></div>
+<h3 class="sub" style="margin-top:0">Coming up</h3>
 <div class="grid" id="up" aria-live="polite"></div>
 <h3 class="sub" id="pasth" hidden>Celebrating what God has done</h3>
 <div class="grid" id="past"></div>
 </div></section>
 
-<section class="teach" id="teachings"><div class="wrap">
-<h2>Grow in the Word. Grow in faith.</h2>
-<p class="lead">Sermons, apostolic teachings, prophetic messages and prayer teachings are shared on the ministry's YouTube channel.</p>
+<section class="mandate" id="locations"><div class="wrap">
+<h2>Locations and service times</h2>
+<p class="lead">The ministry gathers across Zimbabwe, the United Kingdom and South Africa.</p>
+<div class="locs">
+<div class="loc"><h3>Zimbabwe</h3><p>Harare, Mutare, Mutemwa Mountain and Domboshava Prayer Mountain.</p><p class="tm">Service times: to be confirmed</p></div>
+<div class="loc"><h3>United Kingdom</h3><p>United Kingdom Prayer Conference and gatherings.</p><p class="tm">Service times: to be confirmed</p></div>
+<div class="loc"><h3>Johannesburg</h3><p>Johannesburg All Night Prayer.</p><p class="tm">Service times: to be confirmed</p></div>
+<div class="loc"><h3>Cape Town</h3><p>Cape Town All Night Prayer.</p><p class="tm">Service times: to be confirmed</p></div>
+</div></div></section>
+
+<section class="teach" id="resources"><div class="wrap">
+<h2>Resources: grow in the Word and in faith</h2>
+<p class="lead">Sermons, devotionals and teachings are shared on the ministry's YouTube channel.</p>
 <div class="tiles">
-<a href="https://www.youtube.com/@apostleblessingchigodora431" target="_blank" rel="noopener"><b>Sermons and preaching</b><span>Watch on YouTube</span></a>
-<a href="https://www.youtube.com/@apostleblessingchigodora431" target="_blank" rel="noopener"><b>Prophetic messages</b><span>Watch on YouTube</span></a>
-<a href="https://www.youtube.com/@apostleblessingchigodora431" target="_blank" rel="noopener"><b>Prayer and intercession</b><span>Watch on YouTube</span></a>
+<a href="https://www.youtube.com/@apostleblessingchigodora431" target="_blank" rel="noopener"><b>Sermons</b><span>Watch on YouTube</span></a>
+<a href="https://www.youtube.com/@apostleblessingchigodora431" target="_blank" rel="noopener"><b>Devotionals</b><span>Daily encouragement. Watch on YouTube</span></a>
+<a href="https://www.youtube.com/@apostleblessingchigodora431" target="_blank" rel="noopener"><b>Teachings</b><span>Apostolic and prayer teachings. Watch on YouTube</span></a>
 </div>
 <a class="btn solid" href="https://www.youtube.com/@apostleblessingchigodora431" target="_blank" rel="noopener">Visit the YouTube channel</a>
+<form class="news" data-subject="Newsletter subscription" aria-label="Newsletter subscription" style="background:none;border:0;padding:0;display:flex"><input type="email" name="Email" required placeholder="Your email for ministry updates" aria-label="Email address"><input type="hidden" name="Form" value="Newsletter"><button class="btn solid" type="submit">Subscribe</button><p class="msg" role="status" style="width:100%"></p></form>
 </div></section>
-
-<section id="prayer"><div class="wrap">
-<h2>We would love to stand with you in prayer</h2>
-<p class="lead">Prayer requests go only to the ministry's prayer team and are never shown publicly. Testimonies are published only with approval.</p>
-<div class="forms">
-<form data-subject="Prayer request" aria-label="Prayer request">
-<h3>Submit a prayer request</h3>
-<label>Full name (optional)<input name="Name" autocomplete="name"></label>
-<label>Phone or email (optional)<input name="Contact"></label>
-<label>Category<select name="Category"><option>Healing</option><option>Family</option><option>Finances</option><option>Guidance</option><option>Other</option></select></label>
-<label>Your prayer request<textarea name="Request" required></textarea></label>
-<label class="chk"><input type="checkbox" required>I agree to the privacy notice and consent to the prayer team reading this request.</label>
-<button class="btn solid" type="submit">Submit prayer request</button><p class="msg" role="status"></p>
-</form>
-<form data-subject="Testimony" aria-label="Testimony">
-<h3>Share a testimony</h3>
-<label>Full name<input name="Name" required autocomplete="name"></label>
-<label>Email<input type="email" name="Email" required></label>
-<label>Your testimony<textarea name="Testimony" required></textarea></label>
-<label class="chk"><input type="checkbox" required>I give permission for this testimony to be reviewed and published.</label>
-<button class="btn solid" type="submit">Submit testimony</button><p class="msg" role="status"></p>
-<a class="btn ghost" style="text-align:center" href="https://wa.me/263783283599?text=Hello%2C%20I%20would%20like%20to%20join%20the%20WhatsApp%20community." target="_blank" rel="noopener">Join the WhatsApp community</a>
-</form>
-</div></div></section>
 
 <section class="mandate" id="gallery"><div class="wrap">
 <h2>Moments of ministry</h2>
 <p class="lead">Gatherings, prayer nights and worship.</p>
 <div class="gal">
+<img src="assets/crowd1.jpg" alt="Thousands with raised hands at Prayer in the Park, Harare" loading="lazy">
+<img src="assets/crowd6.jpg" alt="A vast night crowd with hands raised as Apostle Chigodora ministers" loading="lazy">
 <img src="assets/g1.jpg" alt="Apostle Chigodora ministering with a raised hand" loading="lazy">
+<img src="assets/crowd3.jpg" alt="A vast crowd praying on the mountain at night" loading="lazy">
 <img src="assets/g2.jpg" alt="Apostle Chigodora in worship" loading="lazy">
+<img src="assets/crowd2.jpg" alt="Apostle Chigodora leading worship before a large crowd at Prayer in the Park" loading="lazy">
 <img src="assets/g5.jpg" alt="Apostle Chigodora praying on the red carpet" loading="lazy">
+<img src="assets/crowd5.jpg" alt="Worshippers with raised hands on the prayer mountain at night" loading="lazy">
 <img src="assets/g3.jpg" alt="Apostle Chigodora preaching" loading="lazy">
+<img src="assets/crowd4.jpg" alt="Thousands gathered on the prayer mountain at night" loading="lazy">
 <img src="assets/g6.jpg" alt="Apostle Chigodora ministering at the pulpit" loading="lazy">
+<img src="assets/crowd7.jpg" alt="Thousands praying together on the rocks of the prayer mountain at night" loading="lazy">
 <img src="assets/g4.jpg" alt="Apostle Chigodora at a prayer gathering at night" loading="lazy">
 <img src="assets/c2.jpg" alt="Apostle Chigodora and his wife" loading="lazy">
 <img src="assets/c1.jpg" alt="Apostle Chigodora and his wife smiling together" loading="lazy">
@@ -240,14 +307,66 @@ footer a:hover{color:var(--gold2)}
 <h2>Partner with the ministry</h2>
 <p class="lead">Individuals, churches and organisations are invited to help create platforms for prayer, teaching, evangelism, conferences and community transformation.</p>
 <ul class="ways"><li>Prayer partnership</li><li>Financial contributions</li><li>Event sponsorship</li><li>Community outreach</li><li>Ministry collaboration</li><li>Professional support</li></ul>
-<a class="btn solid" href="mailto:info@blessingchigodora.org?subject=Ministry%20partnership">Become a ministry partner</a>
+<h3 class="sub" style="margin-top:2rem">Giving from anywhere in the world</h3>
+<div class="give">
+<div><b>Bank transfer</b><span>USD, GBP and ZAR accounts. Details are shared when you register as a partner.</span></div>
+<div><b>Card and online giving</b><span>Secure online giving link shared on request.</span></div>
+<div><b>Mobile money</b><span>For partners in Zimbabwe and the region.</span></div>
+</div>
+<form class="pform" id="partner-form" data-subject="Ministry partnership" aria-label="Partnership form">
+<h3>Become a ministry partner</h3>
+<div class="row2"><label>Full name<input name="Name" required autocomplete="name"></label><label>Church or organisation (optional)<input name="Organisation"></label></div>
+<div class="row2"><label>Email<input type="email" name="Email" required autocomplete="email"></label><label>Phone or WhatsApp<input name="Phone" autocomplete="tel"></label></div>
+<div class="row2"><label>Country<input name="Country" required autocomplete="country-name"></label><label>City<input name="City" autocomplete="address-level2"></label></div>
+<label>How would you like to partner?<select name="Partnership type"><option>Prayer partnership</option><option>Financial contributions</option><option>Event sponsorship</option><option>Community outreach</option><option>Ministry collaboration</option><option>Professional support</option></select></label>
+<label>Currency you would give in (optional)<select name="Currency"><option value="">Not sure yet</option><option>USD</option><option>GBP</option><option>ZAR</option><option>ZWL / other</option></select></label>
+<label>Anything you would like us to know (optional)<textarea name="Message"></textarea></label>
+<label class="chk"><input type="checkbox" required>I agree to the privacy notice and consent to the ministry contacting me about partnership.</label>
+<button class="btn solid" type="submit">Send partnership details</button><p class="msg" role="status"></p>
+</form>
 </div></section>
+
+<section class="mandate" id="prayer"><div class="wrap">
+<h2>We would love to stand with you</h2>
+<p class="lead">Prayer requests go only to the ministry's prayer team and are never shown publicly. Testimonies are published only with approval.</p>
+<div class="acts">
+<button class="btn solid" data-open="d-prayer">Submit a prayer request</button>
+<button class="btn solid" data-open="d-testimony">Share a testimony</button>
+<button class="btn ghost" data-open="d-invite">Invite Apostle to minister</button>
+<a class="btn ghost" href="https://wa.me/263783283599?text=Hello%2C%20I%20would%20like%20to%20join%20the%20WhatsApp%20community." target="_blank" rel="noopener">Join the WhatsApp community</a>
+</div></div></section>
+
+<dialog id="d-prayer" aria-label="Prayer request"><form method="dialog" data-subject="Prayer request"><button class="x" type="button" data-close>Close</button><h3>Submit a prayer request</h3>
+<label>Full name (optional)<input name="Name" autocomplete="name"></label>
+<label>Phone or email (optional)<input name="Contact"></label>
+<label>Category<select name="Category"><option>Healing</option><option>Family</option><option>Finances</option><option>Guidance</option><option>Other</option></select></label>
+<label>Your prayer request<textarea name="Request" required></textarea></label>
+<label class="chk"><input type="checkbox" required>I agree to the privacy notice and consent to the prayer team reading this request.</label>
+<button class="btn solid" type="submit">Submit prayer request</button><p class="msg" role="status"></p></form></dialog>
+
+<dialog id="d-testimony" aria-label="Testimony"><form method="dialog" data-subject="Testimony"><button class="x" type="button" data-close>Close</button><h3>Share a testimony</h3>
+<label>Full name<input name="Name" required autocomplete="name"></label>
+<label>Email<input type="email" name="Email" required></label>
+<label>Your testimony<textarea name="Testimony" required></textarea></label>
+<label class="chk"><input type="checkbox" required>I give permission for this testimony to be reviewed and published.</label>
+<button class="btn solid" type="submit">Submit testimony</button><p class="msg" role="status"></p></form></dialog>
+
+<dialog id="d-invite" aria-label="Invite Apostle to minister"><form method="dialog" data-subject="Ministry invitation"><button class="x" type="button" data-close>Close</button><h3>Invite Apostle to minister</h3>
+<label>Your name<input name="Name" required autocomplete="name"></label>
+<label>Church or organisation<input name="Organisation"></label>
+<label>Email<input type="email" name="Email" required></label>
+<label>Phone or WhatsApp<input name="Phone" autocomplete="tel"></label>
+<div class="row2"><label>Country<input name="Country" required></label><label>City<input name="City"></label></div>
+<div class="row2"><label>Event type<select name="Event type"><option>Conference</option><option>Prayer gathering</option><option>Church service</option><option>Youth or leaders event</option><option>Other</option></select></label><label>Proposed date<input name="Date" placeholder="Month and year"></label></div>
+<label>Tell us about the invitation<textarea name="Details" required></textarea></label>
+<label class="chk"><input type="checkbox" required>I agree to the privacy notice and consent to the ministry contacting me.</label>
+<button class="btn solid" type="submit">Send invitation</button><p class="msg" role="status"></p></form></dialog>
 </main>
 
 <footer id="contact"><div class="wrap">
 <div class="fg">
 <div><h3>Apostle Blessing Chigodora</h3><p>Advancing the Kingdom of God through prayer, the Word and spiritual transformation.</p></div>
-<div><h3>Explore</h3><ul><li><a href="#about">About</a></li><li><a href="#ministry">Ministry</a></li><li><a href="#events">Events</a></li><li><a href="#teachings">Teachings</a></li><li><a href="#prayer">Prayer</a></li><li><a href="#gallery">Gallery</a></li></ul></div>
+<div><h3>Explore</h3><ul><li><a href="#about">About</a></li><li><a href="#ministry">Ministry</a></li><li><a href="#events">Events</a></li><li><a href="#locations">Locations</a></li><li><a href="#resources">Resources</a></li><li><a href="#partner">Partner</a></li><li><a href="#prayer">Prayer</a></li><li><a href="#gallery">Gallery</a></li></ul></div>
 <div><h3>Connect</h3><ul>
 <li><a href="mailto:info@blessingchigodora.org">info@blessingchigodora.org</a></li>
 <li><a href="tel:+263783283599">+263 783 283 599</a></li>
@@ -261,6 +380,7 @@ footer a:hover{color:var(--gold2)}
 
 <script>
 const E=[
+{n:"Liberation Night",d:"2027-05-07",t:"Details to be announced",v:"Venue to be announced",i:"liberation",flag:1},
 {n:"Nekuda Kwemhuri Yangu Service",d:"2026-11-14",t:"10:00 to 16:00",v:"Mutare Eastridge Mall, opposite Econet Shop, Centre Mall",i:"nov14"},
 {n:"One More Push",d:"2026-11-20",t:"20:00 to 05:00",v:"Eastend Hall, Harare Show Ground",x:"Guest artist: Mathias Mhere",i:"nov20"},
 {n:"Level 23: Let There Be Light",d:"2026-11-27",t:"Pick-up 16:00 to 20:00",v:"Mutemwa Mountain. Pick-up point: Rotten Row Grounds",i:"nov27"},
@@ -269,17 +389,45 @@ const E=[
 const fmt=s=>new Date(s+"T12:00:00").toLocaleDateString("en-GB",{weekday:"long",day:"numeric",month:"long",year:"numeric"});
 const card=(e,p)=>`<article class="ev ${p?"past":""}"><img src="assets/ev-${e.i}.jpg" alt="${e.n} event poster" loading="lazy"><div><span class="date">${fmt(e.d)}</span><h3>${e.n}</h3><small>${e.t}<br>${e.v}${e.x?"<br>"+e.x:""}</small>${p?"":`<a class="btn ghost" target="_blank" rel="noopener" href="https://wa.me/263783283599?text=${encodeURIComponent("Hello, I would like to register for "+e.n+" on "+fmt(e.d)+".")}">Register on WhatsApp</a>`}</div></article>`;
 const today=new Date().toISOString().slice(0,10);
-const up=E.filter(e=>e.d>=today).sort((a,b)=>a.d>b.d?1:-1),pa=E.filter(e=>e.d<today).sort((a,b)=>a.d<b.d?1:-1);
+const up=E.filter(e=>e.d>=today&&!e.flag).sort((a,b)=>a.d>b.d?1:-1),pa=E.filter(e=>e.d<today&&!e.flag).sort((a,b)=>a.d<b.d?1:-1);
 document.getElementById("up").innerHTML=up.length?up.map(e=>card(e)).join(""):"<p>New events will be announced soon.</p>";
 if(pa.length){document.getElementById("pasth").hidden=false;document.getElementById("past").innerHTML=pa.map(e=>card(e,1)).join("")}
 const h=document.querySelector("header");addEventListener("scroll",()=>h.classList.toggle("on",scrollY>40),{passive:true});
 const m=document.getElementById("menu"),l=document.getElementById("links");
 m.onclick=()=>m.setAttribute("aria-expanded",l.classList.toggle("open"));
 l.onclick=e=>{if(e.target.tagName==="A"){l.classList.remove("open");m.setAttribute("aria-expanded","false")}};
+const WA="263783283599";/* WhatsApp number that receives all forms */
 document.querySelectorAll("form").forEach(f=>f.onsubmit=ev=>{ev.preventDefault();
-const b=[...new FormData(f)].map(([k,v])=>k+": "+v).join("\n");
-location.href="mailto:info@blessingchigodora.org?subject="+encodeURIComponent(f.dataset.subject)+"&body="+encodeURIComponent(b);
-f.querySelector(".msg").textContent="Your email app will open so you can send this securely."});
+const lines=[...new FormData(f)].filter(([k,v])=>v&&k!=="Form").map(([k,v])=>k+": "+v).join("\n");
+const text=f.dataset.subject.toUpperCase()+"\n"+lines;
+window.open("https://wa.me/"+WA+"?text="+encodeURIComponent(text),"_blank","noopener");
+f.querySelector(".msg").textContent="WhatsApp will open with your details ready. Press send to finish.";
+if(f.closest("dialog"))f.reset()});
+document.querySelectorAll("[data-open]").forEach(b=>b.onclick=()=>document.getElementById(b.dataset.open).showModal());
+document.querySelectorAll("[data-close]").forEach(b=>b.onclick=()=>b.closest("dialog").close());
+document.querySelectorAll("dialog").forEach(d=>d.addEventListener("click",e=>{if(e.target===d)d.close()}));
+/* welcome video fallback */
+const wv=document.getElementById("wv");if(wv)wv.querySelector("source").addEventListener("error",()=>{wv.hidden=true;document.getElementById("wsoon").hidden=false});
+/* hero slideshow */
+(()=>{let sl=[...document.querySelectorAll(".hs")],i=0,t,paused=matchMedia("(prefers-reduced-motion:reduce)").matches;
+const dots=document.getElementById("dots"),pp=document.getElementById("pp"),HOLD=6000;
+const vs=sl.find(x=>x.hasAttribute("data-video")),vid=vs&&vs.querySelector("video");
+function build(){dots.innerHTML="";sl.forEach((_,n)=>{const b=document.createElement("button");b.setAttribute("aria-label","Show slide "+(n+1));b.onclick=()=>go(n);dots.appendChild(b)});mark()}
+function mark(){const v=sl[i].querySelector("video");dots.style.setProperty("--dur",((v&&v.duration?v.duration*1000-900:v?6800:HOLD))+"ms");
+[...dots.children].forEach((b,n)=>b.setAttribute("aria-current",n===i))}
+function ui(){pp.innerHTML=paused?"&#9654;":"&#10074;&#10074;";pp.setAttribute("aria-label",paused?"Play slideshow":"Pause slideshow");dots.classList.toggle("paused",paused)}
+function go(n){clearTimeout(t);const cur=sl[i].querySelector("video");if(cur)cur.pause();
+sl[i].classList.remove("on");i=(n+sl.length)%sl.length;sl[i].classList.add("on");mark();
+const v=sl[i].querySelector("video");
+if(v){v.currentTime=0;
+if(!paused){v.play().catch(()=>{});const tick=()=>{if(v.duration&&v.currentTime>=v.duration-.9){v.removeEventListener("timeupdate",tick);if(!paused)go(i+1)}};v.addEventListener("timeupdate",tick);t=setTimeout(()=>{if(!paused)go(i+1)},9500)}}
+else if(!paused)t=setTimeout(()=>go(i+1),HOLD)}
+pp.onclick=()=>{paused=!paused;ui();if(paused){clearTimeout(t);const v=sl[i].querySelector("video");if(v)v.pause()}else go(i+1)};
+document.addEventListener("visibilitychange",()=>{if(document.hidden){clearTimeout(t)}else if(!paused){go(i)}});
+if(vid){const drop=()=>{if(!vs.isConnected)return;const cur=sl[i];sl=sl.filter(x=>x!==vs);vs.remove();i=Math.max(0,sl.indexOf(cur));build()};
+vid.querySelector("source").addEventListener("error",drop);setTimeout(()=>{if(vid.networkState===3||vid.error)drop()},2500);vid.addEventListener("loadedmetadata",mark)}
+build();ui();if(!paused)t=setTimeout(()=>go(1),HOLD);
+})();
 </script>
 </body>
 </html>
