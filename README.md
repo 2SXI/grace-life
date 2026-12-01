@@ -11,7 +11,7 @@ No dependencies. Clone or unzip the folder.
 
 ## Environment Variables
 None. Configuration lives in the files:
-- **Domain:** currently `https://www.blessingchigodora.org`. Change everywhere with `python3 tools/set-domain.py https://your-domain`.
+- **Domain:** currently `https://blessingchigodora.org`. Change everywhere with `python3 tools/set-domain.py https://your-domain`.
 - **Form email:** `info@blessingchigodora.org` (in each form's `action` and in `main.js`).
 - **WhatsApp:** `263783283599` (links across pages).
 
@@ -19,7 +19,7 @@ None. Configuration lives in the files:
 Serve locally: `python3 -m http.server 8000` then open http://localhost:8000. Edit the HTML and `style.css` directly.
 - Events: edit the `<article class="ev" data-date="YYYY-MM-DD">` cards in `events.html`. Past events move to "Celebrating what God has done" automatically.
 - Testimonies: add `<blockquote>` items inside `#testi` in `testimonies.html`.
-- Welcome video: save as `assets/welcome.mp4` (60 to 90 seconds, H.264).
+- Welcome section currently shows the Liberation Night highlights video. Giving links on `partner.html` (Flutterwave, PayPal) are placeholders: replace them with the real links.
 - Service times: update the "to be confirmed" lines in `locations.html`.
 
 ## Build Process
